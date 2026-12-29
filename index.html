@@ -2,829 +2,197 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lanka Mokshagna — ECE & Neuromorphic AI</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=IBM+Plex+Mono:wght@300;400;500&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lanka Mokshagna Sri Sai — VLSI &amp; Embedded Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-:root {
-  --bg:        #06090f;
-  --bg2:       #0c1220;
-  --bg3:       #111a2e;
-  --cyan:      #00d4ff;
-  --amber:     #ffa827;
-  --red:       #ff3c5c;
-  --text:      #cdd6f0;
-  --text-dim:  #6a7a99;
-  --border:    rgba(0,212,255,.15);
-  --font-head: 'Rajdhani', sans-serif;
-  --font-mono: 'IBM Plex Mono', monospace;
-  --font-body: 'Barlow', sans-serif;
-}
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--font-body);
-  font-weight: 300;
-  overflow-x: hidden;
-  cursor: none;
-}
-
-/* ─── CURSOR ─── */
-#cursor, #cursor-trail {
-  position: fixed; border-radius: 50%; pointer-events: none; z-index: 9999; mix-blend-mode: difference;
-}
-#cursor { width:12px; height:12px; background:var(--cyan); transform:translate(-50%,-50%); transition: transform .1s; }
-#cursor-trail { width:32px; height:32px; border:1px solid var(--cyan); transform:translate(-50%,-50%); opacity:.5; transition: left .12s ease, top .12s ease; }
-
-/* ─── SCANLINE OVERLAY ─── */
-body::before {
-  content:''; position:fixed; inset:0; pointer-events:none; z-index:9000;
-  background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,.07) 2px, rgba(0,0,0,.07) 4px);
-}
-
-/* ─── NAV ─── */
-nav {
-  position: fixed; top:0; left:0; right:0; z-index:1000;
-  display:flex; justify-content:space-between; align-items:center;
-  padding: 1.2rem 4rem;
-  background: rgba(6,9,15,.85);
-  backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--border);
-}
-.nav-logo {
-  font-family: var(--font-mono); font-size:.85rem; color:var(--cyan); letter-spacing:.15em;
-}
-.nav-logo span { color:var(--amber); }
-.nav-links { display:flex; gap:2.5rem; list-style:none; }
-.nav-links a {
-  font-family: var(--font-head); font-size:1rem; font-weight:600; letter-spacing:.12em;
-  color: var(--text-dim); text-decoration:none; text-transform:uppercase;
-  transition: color .2s;
-  position: relative;
-}
-.nav-links a::after {
-  content:''; position:absolute; bottom:-4px; left:0; width:0; height:1px;
-  background: var(--cyan); transition: width .3s;
-}
-.nav-links a:hover { color:var(--cyan); }
-.nav-links a:hover::after { width:100%; }
-
-/* ─── HERO ─── */
-#hero {
-  min-height: 100vh;
-  display: flex; align-items: center;
-  padding: 0 4rem;
-  position: relative;
-  overflow: hidden;
-}
-#circuit-canvas {
-  position: absolute; inset:0; z-index:0; opacity:.35;
-}
-.hero-content {
-  position:relative; z-index:1;
-  max-width: 760px;
-}
-.hero-tag {
-  font-family: var(--font-mono); font-size:.75rem; color:var(--amber);
-  letter-spacing:.25em; text-transform:uppercase; margin-bottom:1.2rem;
-  display:flex; align-items:center; gap:.8rem;
-}
-.hero-tag::before { content:''; width:32px; height:1px; background:var(--amber); }
-.hero-name {
-  font-family: var(--font-head); font-size: clamp(3.5rem,7vw,7rem); font-weight:700;
-  line-height:.95; letter-spacing:-.01em;
-  color: #fff;
-  text-transform: uppercase;
-}
-.hero-name .line2 { color:var(--cyan); display:block; }
-.hero-sub {
-  font-family: var(--font-mono); font-size:.9rem; color:var(--text-dim);
-  margin-top:1.8rem; line-height:1.7;
-  border-left: 2px solid var(--cyan); padding-left:1.2rem;
-  max-width:500px;
-}
-.hero-ctas {
-  margin-top:2.5rem; display:flex; gap:1.2rem; flex-wrap:wrap;
-}
-.btn {
-  font-family: var(--font-head); font-size:1rem; font-weight:700;
-  letter-spacing:.15em; text-transform:uppercase; text-decoration:none;
-  padding:.75rem 1.8rem; border-radius:2px;
-  transition: all .25s; cursor:none;
-}
-.btn-primary {
-  background:var(--cyan); color:#06090f;
-  box-shadow: 0 0 20px rgba(0,212,255,.3);
-}
-.btn-primary:hover { background:#fff; box-shadow: 0 0 40px rgba(0,212,255,.6); }
-.btn-outline {
-  border: 1px solid var(--amber); color:var(--amber);
-}
-.btn-outline:hover { background:var(--amber); color:#06090f; box-shadow: 0 0 30px rgba(255,168,39,.4); }
-
-.hero-stats {
-  position:absolute; right:4rem; bottom:6rem; z-index:1;
-  display:flex; flex-direction:column; gap:1.5rem;
-}
-.stat { text-align:right; }
-.stat-num { font-family:var(--font-head); font-size:2.5rem; font-weight:700; color:var(--cyan); line-height:1; }
-.stat-label { font-family:var(--font-mono); font-size:.65rem; color:var(--text-dim); letter-spacing:.2em; text-transform:uppercase; }
-
-.scroll-hint {
-  position:absolute; bottom:2.5rem; left:50%; transform:translateX(-50%); z-index:1;
-  font-family:var(--font-mono); font-size:.65rem; color:var(--text-dim); letter-spacing:.2em;
-  display:flex; flex-direction:column; align-items:center; gap:.5rem;
-}
-.scroll-hint::after {
-  content:''; width:1px; height:40px; background:linear-gradient(var(--cyan),transparent);
-  animation: scrollpulse 1.6s ease-in-out infinite;
-}
-@keyframes scrollpulse { 0%,100%{opacity:0;transform:scaleY(0);transform-origin:top} 50%{opacity:1;transform:scaleY(1)} }
-
-/* ─── SECTIONS ─── */
-section { padding: 7rem 4rem; }
-.section-header { margin-bottom:4rem; }
-.section-num {
-  font-family:var(--font-mono); font-size:.7rem; color:var(--cyan);
-  letter-spacing:.3em; text-transform:uppercase; display:block; margin-bottom:.5rem;
-}
-.section-title {
-  font-family:var(--font-head); font-size:clamp(2rem,4vw,3.5rem); font-weight:700;
-  text-transform:uppercase; letter-spacing:.04em; color:#fff; line-height:1;
-}
-.section-title em { color:var(--cyan); font-style:normal; }
-.section-line {
-  width:60px; height:2px; background:linear-gradient(90deg,var(--cyan),transparent);
-  margin-top:1rem;
-}
-
-/* ─── ABOUT ─── */
-#about { background: var(--bg2); }
-.about-grid {
-  display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:start;
-}
-.about-text p {
-  font-size:1.05rem; line-height:1.85; color:var(--text); margin-bottom:1.2rem;
-}
-.about-text p strong { color:var(--amber); font-weight:600; }
-.edu-timeline { margin-top:2.5rem; }
-.edu-item {
-  display:flex; gap:1.5rem; padding:1.2rem 0;
-  border-bottom:1px solid var(--border);
-}
-.edu-item:last-child { border-bottom:none; }
-.edu-year { font-family:var(--font-mono); font-size:.75rem; color:var(--cyan); white-space:nowrap; min-width:90px; padding-top:.2rem; }
-.edu-info { }
-.edu-deg { font-family:var(--font-head); font-size:1.05rem; font-weight:600; color:#fff; }
-.edu-place { font-family:var(--font-mono); font-size:.75rem; color:var(--text-dim); margin-top:.2rem; }
-.edu-score { margin-top:.3rem; display:inline-block; font-family:var(--font-mono); font-size:.7rem; color:var(--amber); background:rgba(255,168,39,.1); border:1px solid rgba(255,168,39,.3); padding:.15rem .5rem; }
-
-/* ─── SKILLS ─── */
-#skills { }
-.skills-grid {
-  display:grid; grid-template-columns:repeat(auto-fit, minmax(260px,1fr)); gap:1.5rem;
-}
-.skill-card {
-  background: var(--bg2); border:1px solid var(--border); padding:1.8rem;
-  position:relative; overflow:hidden;
-  transition: border-color .3s, transform .3s;
-}
-.skill-card::before {
-  content:''; position:absolute; top:0; left:0; right:0; height:2px;
-  background:linear-gradient(90deg, var(--cyan), transparent);
-  transform: scaleX(0); transform-origin:left; transition:transform .3s;
-}
-.skill-card:hover { border-color:var(--cyan); transform:translateY(-4px); }
-.skill-card:hover::before { transform:scaleX(1); }
-.skill-cat {
-  font-family:var(--font-mono); font-size:.65rem; color:var(--cyan); letter-spacing:.25em;
-  text-transform:uppercase; margin-bottom:1rem;
-}
-.skill-items { display:flex; flex-wrap:wrap; gap:.5rem; }
-.tag {
-  font-family:var(--font-mono); font-size:.72rem; padding:.3rem .7rem;
-  border:1px solid var(--border); color:var(--text-dim);
-  transition:all .2s;
-}
-.tag:hover { border-color:var(--cyan); color:var(--cyan); background:rgba(0,212,255,.07); }
-.tag.amber { border-color:rgba(255,168,39,.3); color:var(--amber); }
-.tag.red { border-color:rgba(255,60,92,.3); color:var(--red); }
-
-/* ─── PROJECTS ─── */
-#projects { background: var(--bg2); }
-.projects-list { display:flex; flex-direction:column; gap:2.5rem; }
-.project-card {
-  border:1px solid var(--border); background:var(--bg);
-  display:grid; grid-template-columns:auto 1fr; gap:0;
-  position:relative; overflow:hidden;
-  transition: border-color .3s;
-}
-.project-card:hover { border-color:var(--cyan); }
-.project-card:hover .project-num { color:var(--cyan); }
-.project-accent {
-  width:4px;
-  background:linear-gradient(180deg, var(--cyan), transparent);
-}
-.project-accent.amber { background:linear-gradient(180deg, var(--amber), transparent); }
-.project-accent.red   { background:linear-gradient(180deg, var(--red),  transparent); }
-.project-body { padding:2.2rem; }
-.project-meta {
-  display:flex; align-items:center; gap:1.2rem; margin-bottom:1rem;
-}
-.project-num { font-family:var(--font-mono); font-size:.75rem; color:var(--text-dim); letter-spacing:.2em; transition:color .3s; }
-.project-date { font-family:var(--font-mono); font-size:.7rem; color:var(--text-dim); margin-left:auto; }
-.project-title {
-  font-family:var(--font-head); font-size:1.6rem; font-weight:700;
-  color:#fff; text-transform:uppercase; letter-spacing:.04em; margin-bottom:.8rem;
-  line-height:1.1;
-}
-.project-desc { font-size:.95rem; line-height:1.8; color:var(--text); margin-bottom:1.5rem; }
-.project-desc strong { color:var(--amber); font-weight:600; }
-.project-bullets { margin:0 0 1.5rem 1rem; }
-.project-bullets li {
-  font-size:.9rem; line-height:1.7; color:var(--text-dim); margin-bottom:.4rem;
-  padding-left:.5rem;
-}
-.project-bullets li::marker { color:var(--cyan); }
-.project-tags { display:flex; flex-wrap:wrap; gap:.5rem; }
-.project-link {
-  margin-top:1.5rem; margin-left:auto; display:flex; align-items:center; gap:.5rem;
-  font-family:var(--font-mono); font-size:.72rem; color:var(--cyan); text-decoration:none;
-  letter-spacing:.1em; transition:gap .2s;
-}
-.project-link:hover { gap:.9rem; }
-
-/* ─── SIGNAL DECORATION ─── */
-.signal-wave {
-  display:block; width:100%; overflow:hidden; line-height:0;
-}
-
-/* ─── CONTACT ─── */
-#contact {
-  position:relative; overflow:hidden;
-  background:
-    radial-gradient(ellipse 60% 60% at 80% 50%, rgba(0,212,255,.05) 0%, transparent 70%),
-    var(--bg);
-}
-.contact-inner { max-width:700px; }
-.contact-inner p { font-size:1.05rem; line-height:1.8; color:var(--text-dim); margin-bottom:2.5rem; }
-.contact-links { display:flex; flex-direction:column; gap:1rem; }
-.contact-link {
-  display:flex; align-items:center; gap:1.5rem;
-  padding:1.2rem 1.5rem; border:1px solid var(--border);
-  text-decoration:none; color:var(--text);
-  transition:all .25s; background:var(--bg2);
-}
-.contact-link:hover { border-color:var(--cyan); color:var(--cyan); background:rgba(0,212,255,.05); transform:translateX(6px); }
-.contact-link-icon { font-family:var(--font-mono); font-size:.7rem; color:var(--cyan); min-width:60px; letter-spacing:.1em; }
-.contact-link-text { font-family:var(--font-mono); font-size:.85rem; }
-
-/* ─── FOOTER ─── */
-footer {
-  padding:2rem 4rem; border-top:1px solid var(--border);
-  display:flex; justify-content:space-between; align-items:center;
-}
-.footer-left { font-family:var(--font-mono); font-size:.7rem; color:var(--text-dim); letter-spacing:.1em; }
-.footer-right { font-family:var(--font-mono); font-size:.7rem; color:var(--text-dim); }
-
-/* ─── GLITCH ─── */
-.glitch { position:relative; }
-.glitch::before, .glitch::after {
-  content: attr(data-text); position:absolute; top:0; left:0; width:100%;
-}
-.glitch::before {
-  color:var(--red); clip-path:polygon(0 0,100% 0,100% 35%,0 35%);
-  transform:translate(-3px,0); animation:glitch1 4s infinite;
-}
-.glitch::after {
-  color:var(--cyan); clip-path:polygon(0 65%,100% 65%,100% 100%,0 100%);
-  transform:translate(3px,0); animation:glitch2 4s infinite;
-}
-@keyframes glitch1 {
-  0%,90%,100%{transform:translate(-3px,0);opacity:0}
-  91%,93%{transform:translate(-3px,-2px);opacity:1}
-  92%{transform:translate(3px,2px);opacity:1}
-}
-@keyframes glitch2 {
-  0%,90%,100%{transform:translate(3px,0);opacity:0}
-  91%,93%{transform:translate(3px,2px);opacity:1}
-  92%{transform:translate(-3px,-2px);opacity:1}
-}
-
-/* ─── REVEAL ─── */
-.reveal { opacity:0; transform:translateY(30px); transition:opacity .7s ease, transform .7s ease; }
-.reveal.visible { opacity:1; transform:none; }
-
-/* ─── PULSE RING ─── */
-.pulse-ring {
-  display:inline-block; width:8px; height:8px; border-radius:50%;
-  background:var(--cyan); position:relative; margin-right:.5rem;
-}
-.pulse-ring::after {
-  content:''; position:absolute; inset:-4px; border-radius:50%;
-  border:1px solid var(--cyan); animation:pulse 2s ease-out infinite;
-}
-@keyframes pulse { 0%{transform:scale(1);opacity:.8} 100%{transform:scale(2.2);opacity:0} }
-
-/* ─── PROGRESS BARS ─── */
-.skill-bar-wrap { margin-top:.8rem; }
-.skill-bar-label { display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:.65rem; color:var(--text-dim); margin-bottom:.3rem; }
-.skill-bar { height:2px; background:var(--bg3); }
-.skill-bar-fill { height:100%; background:linear-gradient(90deg,var(--cyan),var(--amber)); width:0; transition:width 1.2s ease; }
-
-/* ─── RESPONSIVE ─── */
-@media(max-width:900px){
-  nav { padding:1rem 1.5rem; }
-  section { padding:5rem 1.5rem; }
-  #hero { padding:0 1.5rem; }
-  .hero-stats { display:none; }
-  .about-grid { grid-template-columns:1fr; gap:3rem; }
-  footer { flex-direction:column; gap:.5rem; text-align:center; }
-}
+:root{--bg:#06090f;--bg2:#0c1220;--c:#00d4ff;--a:#ffa827;--t:#cdd6f0;--d:#7a8aa8;--b:rgba(0,212,255,.16)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--t);font:300 1rem/1.7 Barlow,sans-serif;overflow-x:hidden;
+background-image:linear-gradient(rgba(0,212,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,.04) 1px,transparent 1px);background-size:48px 48px}
+body[data-mode=vlsi]{--m:var(--a)}body[data-mode=emb]{--m:var(--c)}
+.mono{font-family:'IBM Plex Mono',monospace}
+nav{position:fixed;top:0;left:0;right:0;z-index:9;display:flex;justify-content:space-between;align-items:center;padding:1rem 4vw;background:rgba(6,9,15,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--b)}
+.logo{font:500 .85rem 'IBM Plex Mono';color:var(--c);letter-spacing:.15em}
+nav ul{display:flex;gap:1.8rem;list-style:none}
+nav a{font:600 .95rem Rajdhani;letter-spacing:.12em;text-transform:uppercase;color:var(--d);text-decoration:none}
+nav a:hover{color:var(--c)}
+section{padding:6rem 4vw}
+#hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:7rem}
+.tag0{font:400 .75rem 'IBM Plex Mono';color:var(--m);letter-spacing:.22em;text-transform:uppercase;margin-bottom:1rem}
+h1{font:700 clamp(3rem,8vw,6.5rem)/.95 Rajdhani;text-transform:uppercase;color:#fff}
+h1 span{display:block;color:var(--m);transition:color .4s}
+.sub{margin-top:1.5rem;max-width:560px;border-left:2px solid var(--m);padding-left:1rem;font:400 .9rem/1.7 'IBM Plex Mono';color:var(--d)}
+.switch{margin-top:2rem;display:inline-flex;border:1px solid var(--b);width:max-content}
+.switch button{font:700 .95rem Rajdhani;letter-spacing:.15em;text-transform:uppercase;padding:.7rem 1.6rem;background:none;border:0;color:var(--d);cursor:pointer;transition:.25s}
+.switch button.on{background:var(--m);color:#06090f}
+.ctas{margin-top:1.4rem;display:flex;gap:1rem;flex-wrap:wrap}
+.btn{font:700 .95rem Rajdhani;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;padding:.7rem 1.5rem;border:1px solid var(--m);color:var(--m);transition:.25s}
+.btn.fill{background:var(--m);color:#06090f}
+.btn:hover{box-shadow:0 0 24px var(--m);transform:translateY(-2px)}
+.stats{display:flex;gap:3rem;margin-top:3rem;flex-wrap:wrap}
+.stats b{display:block;font:700 2.2rem Rajdhani;color:var(--c);line-height:1}
+.stats small{font:400 .65rem 'IBM Plex Mono';color:var(--d);letter-spacing:.18em;text-transform:uppercase}
+.sh{margin-bottom:2.5rem}
+.sh i{font:400 .7rem 'IBM Plex Mono';color:var(--c);letter-spacing:.3em;font-style:normal;display:block}
+.sh h2{font:700 clamp(2rem,4vw,3.2rem)/1 Rajdhani;text-transform:uppercase;color:#fff}
+.sh h2 em{color:var(--c);font-style:normal}
+.alt{background:var(--bg2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:1.4rem}
+.card,.sk{background:var(--bg);border:1px solid var(--b);padding:1.6rem;position:relative;transition:.3s}
+.alt .sk{background:var(--bg)}
+.card:hover{border-color:var(--c);transform:translateY(-4px)}
+.hide{display:none}
+.card.star{border-color:var(--m)}
+.card.star::after{content:'★ FEATURED';position:absolute;top:.8rem;right:1rem;font:400 .6rem 'IBM Plex Mono';color:var(--m);letter-spacing:.15em}
+.meta{font:400 .7rem 'IBM Plex Mono';color:var(--d);margin-bottom:.5rem}
+.card h3{font:700 1.4rem/1.1 Rajdhani;color:#fff;text-transform:uppercase;margin-bottom:.7rem}
+.card ul{margin:0 0 1rem 1.1rem;font-size:.9rem}
+.card li{margin-bottom:.4rem}
+.card li::marker{color:var(--c)}
+b.h{color:var(--a);font-weight:500}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem}
+.tags span{font:400 .68rem 'IBM Plex Mono';padding:.2rem .55rem;border:1px solid var(--b);color:var(--d)}
+.card a{display:inline-block;margin-top:1rem;font:500 .72rem 'IBM Plex Mono';color:var(--c);text-decoration:none;letter-spacing:.1em}
+.job{border-left:2px solid var(--a);padding-left:1.5rem;max-width:780px}
+.job h3{font:700 1.5rem Rajdhani;color:#fff;text-transform:uppercase}
+.job .meta{color:var(--a);margin:.2rem 0 .8rem}
+.job li{margin:0 0 .5rem 1rem}
+.pub{margin-top:2rem;border:1px solid var(--a);padding:1.4rem;max-width:780px;background:rgba(255,168,39,.05)}
+.pub small{font:400 .68rem 'IBM Plex Mono';color:var(--a);letter-spacing:.2em}
+.pub p{color:#fff;font:600 1.15rem/1.3 Rajdhani;margin-top:.4rem}
+.sk h4{font:400 .68rem 'IBM Plex Mono';color:var(--c);letter-spacing:.22em;text-transform:uppercase;margin-bottom:.8rem}
+.sk p,.sk li{font-size:.92rem}
+.sk ul{margin-left:1rem}
+.links{display:grid;gap:.8rem;max-width:560px}
+.links a{display:flex;gap:1.4rem;padding:1rem 1.3rem;border:1px solid var(--b);background:var(--bg2);color:var(--t);text-decoration:none;font:400 .85rem 'IBM Plex Mono';transition:.25s}
+.links a b{color:var(--c);min-width:70px;font-weight:500}
+.links a:hover{border-color:var(--c);transform:translateX(6px)}
+footer{padding:1.6rem 4vw;border-top:1px solid var(--b);font:400 .7rem 'IBM Plex Mono';color:var(--d);display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.rv.v{opacity:1;transform:none}
+@media(max-width:800px){nav ul{display:none}.stats{gap:1.6rem}}
 </style>
 </head>
-<body>
+<body data-mode="vlsi">
+<nav><div class="logo">LM_SRI_SAI</div>
+<ul><li><a href="#work">Work</a></li><li><a href="#projects">Projects</a></li><li><a href="#skills">Skills</a></li><li><a href="#contact">Contact</a></li></ul></nav>
 
-<div id="cursor"></div>
-<div id="cursor-trail"></div>
-
-<!-- NAV -->
-<nav>
-  <div class="nav-logo">LM<span>_</span>SRI_SAI</div>
-  <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-</nav>
-
-<!-- HERO -->
 <section id="hero">
-  <canvas id="circuit-canvas"></canvas>
-
-  <div class="hero-content">
-    <div class="hero-tag">
-      <span class="pulse-ring"></span>
-      ECE · Neuromorphic AI · Embedded Systems
-    </div>
-    <h1 class="hero-name">
-      <span class="glitch" data-text="LANKA">LANKA</span>
-      <span class="line2">MOKSHAGNA</span>
-    </h1>
-    <p class="hero-sub">
-      // Bridging the gap between silicon and intelligence.<br>
-      Building cyber-physical systems where hardware<br>
-      meets adaptive AI at the signal level.
-    </p>
-    <div class="hero-ctas">
-      <a href="#projects" class="btn btn-primary">View Projects</a>
-      <a href="https://lankamokshagna-cyber.github.io/resume for ece.pdf" target="_blank" class="btn btn-outline">Resume PDF</a>
-    </div>
-  </div>
-
-  <div class="hero-stats">
-    <div class="stat">
-      <div class="stat-num">3</div>
-      <div class="stat-label">Active Projects</div>
-    </div>
-    <div class="stat">
-      <div class="stat-num">96.4<span style="font-size:1.2rem">%</span></div>
-      <div class="stat-label">YOLOv2 Accuracy</div>
-    </div>
-    <div class="stat">
-      <div class="stat-num">SNN</div>
-      <div class="stat-label">Neuromorphic AI</div>
-    </div>
-  </div>
-
-  <div class="scroll-hint">SCROLL</div>
+<div class="tag0" id="tag0"></div>
+<h1>Lanka<span>Mokshagna</span></h1>
+<p class="sub" id="sub"></p>
+<div class="switch" role="group" aria-label="Choose focus"><button id="bv">VLSI / RTL</button><button id="be">Embedded</button></div>
+<div class="ctas"><a class="btn fill" id="rs" href="#" target="_blank"></a><a class="btn" href="#projects">View Projects</a></div>
+<div class="stats">
+<div><b>Springer</b><small>LNEE Publication · 2026</small></div>
+<div><b>50 MHz</b><small>RISC-V SoC Core</small></div>
+<div><b>CAN</b><small>Dual-ECU Prototype</small></div>
+<div><b>E126_016</b><small>Emertxe Internship Cert</small></div></div>
 </section>
 
-<!-- ABOUT -->
-<section id="about">
-  <div class="section-header reveal">
-    <span class="section-num">// 01</span>
-    <h2 class="section-title">About <em>Me</em></h2>
-    <div class="section-line"></div>
-  </div>
-
-  <div class="about-grid">
-    <div class="about-text reveal">
-      <p>
-        I'm a <strong>B.Tech ECE student at Amrita Vishwa Vidyapeetham, Bengaluru</strong>, with a deep passion for building systems that sit at the intersection of embedded hardware and intelligent software.
-      </p>
-      <p>
-        My work spans <strong>Neuromorphic AI</strong> (Spiking Neural Networks), <strong>cyber-physical medical devices</strong>, low-level embedded programming on ARM microcontrollers, and computer vision pipelines for challenging environments like underwater imaging.
-      </p>
-      <p>
-        I don't just write code — I design systems that respond to the physical world in real time, from signal acquisition to intelligent decision-making.
-      </p>
-    </div>
-
-    <div class="reveal">
-      <div class="edu-timeline">
-        <div class="edu-item">
-          <span class="edu-year">2023 – NOW</span>
-          <div class="edu-info">
-            <div class="edu-deg">B.Tech — Electronics & Communication Eng.</div>
-            <div class="edu-place">Amrita Vishwa Vidyapeetham, Bengaluru</div>
-            <span class="edu-score">CGPA: 6.32</span>
-          </div>
-        </div>
-        <div class="edu-item">
-          <span class="edu-year">2021 – 2023</span>
-          <div class="edu-info">
-            <div class="edu-deg">Class XII</div>
-            <div class="edu-place">Ascent Junior College, Visakhapatnam</div>
-            <span class="edu-score">74.2%</span>
-          </div>
-        </div>
-        <div class="edu-item">
-          <span class="edu-year">2019 – 2021</span>
-          <div class="edu-info">
-            <div class="edu-deg">Class X</div>
-            <div class="edu-place">Tirumala High School, Visakhapatnam</div>
-            <span class="edu-score" style="border-color:var(--cyan);color:var(--cyan);background:rgba(0,212,255,.07)">100%</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+<section id="work" class="alt">
+<div class="sh rv"><i>// 01</i><h2>Experience &amp; <em>Research</em></h2></div>
+<div class="job rv"><h3>Embedded Systems Intern</h3>
+<div class="meta">Emertxe Information Technologies (NSDC / ESSCI) · 2 Jun – 3 Jul 2026 · Online</div>
+<ul><li>Built Embedded C firmware for a <b class="h">Real-Time EV Dashboard &amp; ADAS Warning System</b>, processing vehicle telemetry and driving display outputs.</li>
+<li>Implemented deterministic safety-alert logic and debugged warning state transitions across simulated EV fault conditions.</li></ul></div>
+<div class="pub rv"><small>PUBLISHED · SPRINGER LNEE · MAY 2026</small>
+<p>Advanced Enhancement Techniques for Underwater Imaging: Combining Laplace Decomposition with YOLOv2 for Enhanced Clarity and Object Detection</p></div>
 </section>
 
-<!-- SKILLS -->
-<section id="skills">
-  <div class="section-header reveal">
-    <span class="section-num">// 02</span>
-    <h2 class="section-title">Tech <em>Stack</em></h2>
-    <div class="section-line"></div>
-  </div>
-
-  <div class="skills-grid">
-    <div class="skill-card reveal">
-      <div class="skill-cat">Hardware Design</div>
-      <div class="skill-items">
-        <span class="tag amber">VLSI Design</span>
-        <span class="tag amber">Verilog (Basics)</span>
-        <span class="tag amber">Xilinx Vivado</span>
-        <span class="tag amber">Proteus</span>
-        <span class="tag amber">FPGA</span>
-      </div>
-      <div class="skill-bar-wrap">
-        <div class="skill-bar"><div class="skill-bar-fill" data-w="72"></div></div>
-      </div>
-    </div>
-
-    <div class="skill-card reveal" style="animation-delay:.1s">
-      <div class="skill-cat">Microcontrollers & Embedded</div>
-      <div class="skill-items">
-        <span class="tag">LPC2148 ARM7</span>
-        <span class="tag">Keil µVision</span>
-        <span class="tag">UART / USART</span>
-        <span class="tag">Timer Config</span>
-        <span class="tag">DAQ Systems</span>
-      </div>
-      <div class="skill-bar-wrap">
-        <div class="skill-bar"><div class="skill-bar-fill" data-w="80"></div></div>
-      </div>
-    </div>
-
-    <div class="skill-card reveal" style="animation-delay:.15s">
-      <div class="skill-cat">AI & Signal Processing</div>
-      <div class="skill-items">
-        <span class="tag red">Spiking Neural Nets</span>
-        <span class="tag red">YOLOv2</span>
-        <span class="tag red">Custom CNN (10-layer)</span>
-        <span class="tag red">Explainable AI</span>
-        <span class="tag red">MATLAB</span>
-      </div>
-      <div class="skill-bar-wrap">
-        <div class="skill-bar"><div class="skill-bar-fill" data-w="75"></div></div>
-      </div>
-    </div>
-
-    <div class="skill-card reveal" style="animation-delay:.2s">
-      <div class="skill-cat">Programming</div>
-      <div class="skill-items">
-        <span class="tag">Python</span>
-        <span class="tag">Embedded C</span>
-        <span class="tag">C (Basics)</span>
-        <span class="tag">JavaScript</span>
-        <span class="tag">SQL</span>
-        <span class="tag">HTML/CSS</span>
-      </div>
-      <div class="skill-bar-wrap">
-        <div class="skill-bar"><div class="skill-bar-fill" data-w="82"></div></div>
-      </div>
-    </div>
-
-    <div class="skill-card reveal" style="animation-delay:.25s">
-      <div class="skill-cat">Computer Vision</div>
-      <div class="skill-items">
-        <span class="tag amber">Fourier Filtering</span>
-        <span class="tag amber">DCP Dehazing</span>
-        <span class="tag amber">Laplace Decomp.</span>
-        <span class="tag amber">Object Detection</span>
-      </div>
-      <div class="skill-bar-wrap">
-        <div class="skill-bar"><div class="skill-bar-fill" data-w="70"></div></div>
-      </div>
-    </div>
-
-    <div class="skill-card reveal" style="animation-delay:.3s">
-      <div class="skill-cat">Domain Knowledge</div>
-      <div class="skill-items">
-        <span class="tag">Digital Electronics</span>
-        <span class="tag">CMOS Logic</span>
-        <span class="tag">Analog Circuits</span>
-        <span class="tag">Communication Systems</span>
-      </div>
-      <div class="skill-bar-wrap">
-        <div class="skill-bar"><div class="skill-bar-fill" data-w="78"></div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PROJECTS -->
 <section id="projects">
-  <div class="section-header reveal">
-    <span class="section-num">// 03</span>
-    <h2 class="section-title">Featured <em>Projects</em></h2>
-    <div class="section-line"></div>
-  </div>
+<div class="sh rv"><i>// 02</i><h2>Selected <em>Projects</em></h2></div>
+<div class="grid">
 
-  <div class="projects-list">
+<div class="card rv" data-for="vlsi">
+<div class="meta">2026 · RTL / LOW POWER</div><h3>MicroRiv — Low-Power RISC-V SoC</h3>
+<ul><li>Dual-clock SoC: <b class="h">50 MHz PicoRV32</b> + 16 KB SRAM, and a <b class="h">12.5 MHz</b> gated peripheral domain (UART, GPIO, Timer).</li>
+<li>Level-handshake <b class="h">APB3 CDC bridge</b> with 2-stage synchronizers.</li>
+<li>Latch-based glitch-free ICG, UPF power intent, SVA with deliberate CDC bug injection in Verilator, 45 nm synthesis in Yosys.</li></ul>
+<div class="tags"><span>SystemVerilog</span><span>PicoRV32</span><span>APB3</span><span>CDC</span><span>SVA</span><span>UPF</span><span>Yosys</span></div>
+<a href="https://github.com/lankamokshagna-cyber/microriv-soc" target="_blank">GITHUB →</a></div>
 
-    <!-- P1 -->
-    <div class="project-card reveal">
-      <div class="project-accent"></div>
-      <div class="project-body">
-        <div class="project-meta">
-          <span class="project-num">P_01</span>
-          <span style="font-family:var(--font-mono);font-size:.65rem;background:rgba(0,212,255,.1);border:1px solid rgba(0,212,255,.3);color:var(--cyan);padding:.15rem .5rem;letter-spacing:.1em">ACTIVE</span>
-          <span class="project-date">Sep 2025 → Present</span>
-        </div>
-        <h3 class="project-title">Multimodal Osteoporosis<br>Screening System</h3>
-        <p class="project-desc">
-          A <strong>cyber-physical diagnostic system</strong> fusing Ultrasound, RF, and Mechanical Impulse sensing into a unified Spiking Neural Network for non-invasive bone health analysis. Designed for real-world clinical settings with full explainability.
-        </p>
-        <ul class="project-bullets">
-          <li>Engineered tri-modal sensor fusion: Ultrasound + RF + Mechanical Impulse for comprehensive bone characterisation</li>
-          <li>High-speed DAQ bridge via Arduino Nano at 115,200 baud streaming real-time data to Python GUI</li>
-          <li>Integrated Explainable AI layer + QR-based medical report generation for clinical deployment readiness</li>
-          <li>SNN architecture chosen for its biological plausibility and temporal data processing advantage</li>
-        </ul>
-        <div class="project-tags">
-          <span class="tag">Spiking Neural Net</span><span class="tag">Arduino Nano</span>
-          <span class="tag">Python GUI</span><span class="tag">Explainable AI</span>
-          <span class="tag amber">Cyber-Physical</span><span class="tag amber">Medical Device</span>
-          <span class="tag">DAQ / UART</span>
-        </div>
-      </div>
-    </div>
+<div class="card rv" data-for="vlsi">
+<div class="meta">2026 · ESL POWER MODELLING</div><h3>SystemC CAM Power Workbench</h3>
+<ul><li>Parameterized <b class="h">10×16 CAM</b> with parallel XOR search, priority encoder, direct/indirect writes; scales past 64-bit via sc_biguint.</li>
+<li>10 instrumented signals with VCD tracing; 5 scenarios at 100 MHz.</li>
+<li>Measured <b class="h">0.317 mW (hit) to 2.087 mW (miss)</b>, 3.426e-05 mJ total energy, plus a Node.js web visualizer.</li></ul>
+<div class="tags"><span>SystemC</span><span>C++17</span><span>GTKWave</span><span>Node.js</span></div>
+<a href="https://github.com/lankamokshagna-cyber/sysc-cam-power" target="_blank">GITHUB →</a></div>
 
-    <!-- P2 -->
-    <div class="project-card reveal">
-      <div class="project-accent red"></div>
-      <div class="project-body">
-        <div class="project-meta">
-          <span class="project-num">P_02</span>
-          <span style="font-family:var(--font-mono);font-size:.65rem;background:rgba(0,212,255,.1);border:1px solid rgba(0,212,255,.3);color:var(--cyan);padding:.15rem .5rem;letter-spacing:.1em">ACTIVE</span>
-          <span class="project-date">Oct 2025 → Present</span>
-        </div>
-        <h3 class="project-title">Advanced Underwater Image<br>Enhancement & Detection</h3>
-        <p class="project-desc">
-          A full computer vision pipeline tackling the unique physics of underwater light propagation — combining <strong>physics-based image restoration</strong> with a high-accuracy deep learning detection stack, achieving <strong>96.46% accuracy</strong>.
-        </p>
-        <ul class="project-bullets">
-          <li>Multi-stage enhancement: Fourier frequency filtering → Dark Channel Prior dehazing → Laplace decomposition for detail recovery</li>
-          <li>Addresses light attenuation, backscatter, and wavelength-dependent absorption present in underwater environments</li>
-          <li>YOLOv2 detector combined with a custom 10-layer CNN classification head trained on domain-specific data</li>
-          <li>End-to-end pipeline from raw degraded frame to classified detection output</li>
-        </ul>
-        <div class="project-tags">
-          <span class="tag red">YOLOv2</span><span class="tag red">10-layer CNN</span>
-          <span class="tag">Fourier Filtering</span><span class="tag">DCP Dehazing</span>
-          <span class="tag">Laplace Decomp.</span><span class="tag amber">96.46% Acc.</span>
-          <span class="tag">Python</span>
-        </div>
-      </div>
-    </div>
+<div class="card rv" data-for="emb">
+<div class="meta">NOV 2026 · AUTOMOTIVE</div><h3>Distributed Dual-ECU Body &amp; Safety System</h3>
+<ul><li>Two <b class="h">STM32F103C8T6</b> (Cortex-M3) ECUs exchanging multi-sensor frames over <b class="h">CAN</b> via MCP2515.</li>
+<li>L293D motor drivers, relays and I2C LCDs for load switching and live ECU status.</li>
+<li>Verified multi-node messaging and troubleshooting in Arduino IDE and Proteus.</li></ul>
+<div class="tags"><span>STM32</span><span>CAN</span><span>Embedded C</span><span>I2C</span><span>Proteus</span></div></div>
 
-    <!-- P3 -->
-    <div class="project-card reveal">
-      <div class="project-accent amber"></div>
-      <div class="project-body">
-        <div class="project-meta">
-          <span class="project-num">P_03</span>
-          <span style="font-family:var(--font-mono);font-size:.65rem;background:rgba(255,168,39,.1);border:1px solid rgba(255,168,39,.3);color:var(--amber);padding:.15rem .5rem;letter-spacing:.1em">COMPLETED</span>
-          <span class="project-date">May 2025</span>
-        </div>
-        <h3 class="project-title">Morse Code Generator<br>on LPC2148 ARM7</h3>
-        <p class="project-desc">
-          A precise embedded system translating alphanumeric input into standardised Morse code — with real-time <strong>16×2 LCD visual feedback</strong> and hardware-accurate tone generation using Timer0 configuration.
-        </p>
-        <ul class="project-bullets">
-          <li>Implemented on LPC2148 (ARM7TDMI-S) with UART-based serial input at configurable baud rates</li>
-          <li>Lookup table architecture for O(1) character-to-Morse translation with full ASCII coverage</li>
-          <li>Timer0 configured for precise 1 kHz carrier with standardised timings: 100ms dot, 300ms dash</li>
-          <li>Programmed in Embedded C using Keil µVision IDE; simulated and verified in Proteus</li>
-        </ul>
-        <div class="project-tags">
-          <span class="tag amber">LPC2148</span><span class="tag amber">ARM7</span>
-          <span class="tag">Embedded C</span><span class="tag">Keil µVision</span>
-          <span class="tag">Proteus</span><span class="tag">UART</span>
-          <span class="tag">Timer Config</span>
-        </div>
-        <a href="https://lankamokshagna-cyber.github.io/morse-code-generator-report.pdf" target="_blank" class="project-link">
-          VIEW REPORT →
-        </a>
-      </div>
-    </div>
+<div class="card rv" data-for="emb">
+<div class="meta">SEP 2025 – MAY 2026 · MEDICAL CPS</div><h3>OSSEUS — Osteoporosis Screening</h3>
+<ul><li>Arduino Uno firmware synchronizing <b class="h">HC-SR04, ADF4351/AD8317 RF and MPU6050 IMU</b> in a 3D-printed 9 cm jig.</li>
+<li>12 V solenoid excitation via a TIP122 Darlington stage.</li>
+<li>SNN and CNN models evaluated on clinical datasets: <b class="h">74.16% accuracy</b>.</li></ul>
+<div class="tags"><span>Arduino</span><span>RF</span><span>MPU6050</span><span>SNN</span><span>CNN</span></div></div>
 
-  </div>
+<div class="card rv" data-for="both">
+<div class="meta">PUBLISHED · SPRINGER LNEE</div><h3>Underwater Image Enhancement + YOLOv2</h3>
+<ul><li>Laplace decomposition, Dark Channel Prior dehazing and DWT, then YOLOv2 detection with a custom CNN.</li>
+<li>13 object categories, <b class="h">96.46% classification accuracy</b>, mAP lifted from <b class="h">0.623 to 0.866</b>.</li></ul>
+<div class="tags"><span>MATLAB</span><span>YOLOv2</span><span>CNN</span><span>DCP</span></div>
+<a href="https://github.com/lankamokshagna-cyber/underwater-image-enhancement-using-yolov2" target="_blank">GITHUB →</a></div>
+
+</div>
 </section>
 
-<!-- CONTACT -->
+<section id="skills" class="alt">
+<div class="sh rv"><i>// 03</i><h2>Skills &amp; <em>Certifications</em></h2></div>
+<div class="grid">
+<div class="sk rv" data-for="vlsi"><h4>HDL, RTL &amp; Verification</h4><p>SystemVerilog, Verilog, SVA, CDC Verification, SystemC (IEEE 1666), PicoRV32, APB3, UPF, ICG</p></div>
+<div class="sk rv" data-for="vlsi"><h4>EDA &amp; Debug</h4><p>Verilator, Yosys (45 nm), GTKWave, Xilinx Vivado, Keil uVision, Proteus, MATLAB</p></div>
+<div class="sk rv" data-for="emb"><h4>Embedded Programming</h4><p>Embedded C, C (pointers, memory), DSA, Python, SQL</p></div>
+<div class="sk rv" data-for="emb"><h4>MCUs &amp; Protocols</h4><p>STM32F103C8T6 (Cortex-M3), CAN (MCP2515), I2C, UART, Arduino Uno</p></div>
+<div class="sk rv" data-for="emb"><h4>Sensors &amp; Actuators</h4><p>HC-SR04, ADF4351, AD8317, MPU6050, L293D, TIP122, relays, 12 V solenoid</p></div>
+<div class="sk rv" data-for="emb"><h4>Tools</h4><p>Keil uVision, Proteus, Arduino IDE, Git, MATLAB</p></div>
+<div class="sk rv" data-for="both"><h4>Languages</h4><p>C, Embedded C, C++17, Python, SQL, JavaScript, HTML/CSS</p></div>
+<div class="sk rv" data-for="both"><h4>Foundations</h4><p>Digital Electronics, CMOS Logic, Analog Electronics, Communication Systems, CNNs, SNNs</p></div>
+<div class="sk rv" data-for="both"><h4>Certifications</h4><ul><li>Embedded Systems Internship (E126_016), Emertxe</li><li>Python, SQL, DSA, Full-Stack &amp; GenAI, NxtWave CCBP 4.0</li><li>Code with Cisco &amp; TCS NQT assessments</li></ul></div>
+</div>
+<p class="mono rv" style="margin-top:2.5rem;font-size:.8rem;color:var(--d)">EDUCATION · B.Tech ECE, Amrita Vishwa Vidyapeetham, Bengaluru (2023–2027) · CGPA 6.93 &nbsp;|&nbsp; Class XII 74.2% &nbsp;|&nbsp; Class X 100%</p>
+</section>
+
 <section id="contact">
-  <div class="section-header reveal">
-    <span class="section-num">// 04</span>
-    <h2 class="section-title">Get In <em>Touch</em></h2>
-    <div class="section-line"></div>
-  </div>
+<div class="sh rv"><i>// 04</i><h2>Get In <em>Touch</em></h2></div>
+<p class="rv" style="max-width:560px;margin-bottom:1.8rem;color:var(--d)">Open to VLSI design, verification and embedded firmware internships and roles.</p>
+<div class="links rv">
+<a href="mailto:lankamokshagna@gmail.com"><b>EMAIL</b>lankamokshagna@gmail.com</a>
+<a href="https://github.com/lankamokshagna-cyber" target="_blank"><b>GITHUB</b>lankamokshagna-cyber</a>
+<a href="https://www.linkedin.com/in/mokshagna-lanka-36826a299/" target="_blank"><b>LINKEDIN</b>Mokshagna Lanka</a>
+<a href="tel:+917093578769"><b>PHONE</b>+91 7093578769</a>
+<a href="Lanka_Mokshagna_Sri_Sai_VLSI_Resume.pdf" target="_blank"><b>RESUME</b>VLSI version (PDF)</a>
+<a href="Lanka_Mokshagna_Sri_Sai_Embedded_Resume.pdf" target="_blank"><b>RESUME</b>Embedded version (PDF)</a>
+</div></section>
 
-  <div class="contact-inner">
-    <p class="reveal">
-      Open to research collaborations, internships, and projects at the intersection of embedded systems and AI. If you're working on something that blurs the hardware-software boundary — let's talk.
-    </p>
-    <div class="contact-links reveal">
-      <a href="mailto:lankamokshagna@gmail.com" class="contact-link">
-        <span class="contact-link-icon">EMAIL</span>
-        <span class="contact-link-text">lankamokshagna@gmail.com</span>
-      </a>
-      <a href="https://github.com/lankamokshagna-cyber" target="_blank" class="contact-link">
-        <span class="contact-link-icon">GITHUB</span>
-        <span class="contact-link-text">github.com/lankamokshagna-cyber</span>
-      </a>
-      <a href="https://www.linkedin.com/in/mokshagna-lanka-36826a299/" target="_blank" class="contact-link">
-        <span class="contact-link-icon">LINKEDIN</span>
-        <span class="contact-link-text">Mokshagna Lanka</span>
-      </a>
-      <a href="tel:+917093578769" class="contact-link">
-        <span class="contact-link-icon">PHONE</span>
-        <span class="contact-link-text">+91 7093578769</span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <div class="footer-left">© 2025 Lanka Mokshagna Sri Sai — ECE & Neuromorphic AI</div>
-  <div class="footer-right">AMRITA VISHWA VIDYAPEETHAM · BENGALURU</div>
-</footer>
+<footer><span>© 2026 Lanka Mokshagna Sri Sai</span><span>AMRITA VISHWA VIDYAPEETHAM · BENGALURU</span></footer>
 
 <script>
-/* ─── CURSOR ─── */
-const cur = document.getElementById('cursor');
-const trail = document.getElementById('cursor-trail');
-document.addEventListener('mousemove', e => {
-  cur.style.left = e.clientX + 'px'; cur.style.top = e.clientY + 'px';
-  trail.style.left = e.clientX + 'px'; trail.style.top = e.clientY + 'px';
-});
-document.querySelectorAll('a,button').forEach(el => {
-  el.addEventListener('mouseenter', () => { cur.style.transform = 'translate(-50%,-50%) scale(2)'; });
-  el.addEventListener('mouseleave', () => { cur.style.transform = 'translate(-50%,-50%) scale(1)'; });
-});
-
-/* ─── CIRCUIT CANVAS ─── */
-(function(){
-  const canvas = document.getElementById('circuit-canvas');
-  const ctx = canvas.getContext('2d');
-  let W, H, nodes = [], lines = [];
-  const CYAN = '#00d4ff', AMBER = '#ffa827';
-  
-  function resize(){
-    W = canvas.width = canvas.offsetWidth;
-    H = canvas.height = canvas.offsetHeight;
-    buildCircuit();
-  }
-  
-  function buildCircuit(){
-    nodes = []; lines = [];
-    const cols = Math.floor(W/90), rows = Math.floor(H/80);
-    for(let r=0;r<=rows;r++){
-      for(let c=0;c<=cols;c++){
-        if(Math.random()>.45) continue;
-        const jitter = 18;
-        nodes.push({
-          x: c*90 + (Math.random()-.5)*jitter,
-          y: r*80 + (Math.random()-.5)*jitter,
-          r: Math.random()<.15 ? 3.5 : 1.5,
-          pulse: Math.random()*Math.PI*2,
-          color: Math.random()>.7 ? AMBER : CYAN
-        });
-      }
-    }
-    // connect nearby nodes
-    nodes.forEach((a,i) => {
-      nodes.forEach((b,j) => {
-        if(j<=i) return;
-        const dx=b.x-a.x, dy=b.y-a.y, dist=Math.sqrt(dx*dx+dy*dy);
-        if(dist<130 && Math.random()>.4){
-          lines.push({a,b,
-            progress:0, speed:0.003+Math.random()*0.004,
-            color: Math.random()>.7 ? AMBER : CYAN,
-            lit:false, litTimer:0
-          });
-        }
-      });
-    });
-  }
-  
-  let t=0;
-  function draw(){
-    ctx.clearRect(0,0,W,H);
-    t+=.012;
-    
-    lines.forEach(ln => {
-      ln.progress += ln.speed;
-      if(ln.progress>1.3){ ln.progress=0; ln.lit=true; ln.litTimer=30; }
-      if(ln.lit){ ln.litTimer--; if(ln.litTimer<=0) ln.lit=false; }
-      const x1=ln.a.x, y1=ln.a.y, x2=ln.b.x, y2=ln.b.y;
-      // static trace
-      ctx.strokeStyle = ln.lit ? ln.color : 'rgba(0,212,255,.12)';
-      ctx.lineWidth = ln.lit ? 1 : .5;
-      ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
-      // moving dot
-      const p = Math.min(ln.progress,1);
-      const mx=x1+(x2-x1)*p, my=y1+(y2-y1)*p;
-      ctx.fillStyle = ln.color;
-      ctx.shadowBlur = 8; ctx.shadowColor = ln.color;
-      ctx.beginPath(); ctx.arc(mx,my,2,0,Math.PI*2); ctx.fill();
-      ctx.shadowBlur=0;
-    });
-    
-    nodes.forEach(n => {
-      n.pulse+=.03;
-      const glow = .4+.4*Math.sin(n.pulse);
-      ctx.fillStyle = n.color;
-      ctx.shadowBlur = 10*glow; ctx.shadowColor = n.color;
-      ctx.beginPath(); ctx.arc(n.x,n.y,n.r,0,Math.PI*2); ctx.fill();
-      ctx.shadowBlur=0;
-    });
-    
-    requestAnimationFrame(draw);
-  }
-  
-  window.addEventListener('resize', resize);
-  resize(); draw();
-})();
-
-/* ─── REVEAL ON SCROLL ─── */
-const reveals = document.querySelectorAll('.reveal');
-const revealObs = new IntersectionObserver(entries => {
-  entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); } });
-}, { threshold: .1 });
-reveals.forEach(r => revealObs.observe(r));
-
-/* ─── SKILL BAR ANIMATION ─── */
-const bars = document.querySelectorAll('.skill-bar-fill');
-const barObs = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if(e.isIntersecting){
-      const target = e.target;
-      setTimeout(()=>{ target.style.width = target.dataset.w + '%'; }, 200);
-      barObs.unobserve(target);
-    }
-  });
-}, { threshold:.5 });
-bars.forEach(b => barObs.observe(b));
-
-/* ─── TYPEWRITER for hero sub ─── */
-const sub = document.querySelector('.hero-sub');
-if(sub){
-  const orig = sub.innerHTML;
-  sub.innerHTML='';
-  let i=0;
-  function type(){
-    if(i<orig.length){ sub.innerHTML=orig.slice(0,++i); requestAnimationFrame(type); }
-  }
-  setTimeout(type, 500);
+const M={vlsi:{tag:'Digital IC Design · RISC-V · Verification',sub:'B.Tech ECE engineer designing low-power RISC-V SoCs, writing SystemVerilog assertions and modelling power in SystemC.',btn:'Download VLSI Resume',f:'Lanka_Mokshagna_Sri_Sai_VLSI_Resume.pdf'},
+emb:{tag:'Embedded C · STM32 · CAN · ADAS',sub:'B.Tech ECE engineer writing bare-metal Embedded C for ARM Cortex-M, EV telemetry, ADAS alerts and multi-ECU CAN systems.',btn:'Download Embedded Resume',f:'Lanka_Mokshagna_Sri_Sai_Embedded_Resume.pdf'}};
+function setMode(k){
+  document.body.dataset.mode=k;
+  document.getElementById('bv').classList.toggle('on',k==='vlsi');
+  document.getElementById('be').classList.toggle('on',k==='emb');
+  document.getElementById('tag0').textContent=M[k].tag;
+  document.getElementById('sub').textContent=M[k].sub;
+  const r=document.getElementById('rs');r.textContent=M[k].btn;r.href=M[k].f;
+  document.querySelectorAll('.card[data-for]').forEach(e=>e.classList.toggle('star',e.dataset.for===k));
+  document.querySelectorAll('.sk[data-for]').forEach(e=>e.classList.toggle('hide',e.dataset.for!=='both'&&e.dataset.for!==k));
 }
-
-/* ─── STAGGER PROJECT REVEALS ─── */
-document.querySelectorAll('.project-card.reveal').forEach((el,i)=>{
-  el.style.transitionDelay = (i*.12)+'s';
-});
-document.querySelectorAll('.skill-card.reveal').forEach((el,i)=>{
-  el.style.transitionDelay = (i*.08)+'s';
-});
+document.getElementById('bv').onclick=()=>setMode('vlsi');
+document.getElementById('be').onclick=()=>setMode('emb');
+setMode('vlsi');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('v');io.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
 </script>
 </body>
 </html>
